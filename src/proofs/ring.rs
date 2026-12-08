@@ -395,7 +395,7 @@ impl<G: Group> RingProof<G> {
     /// a well-formed proof.
     #[allow(clippy::missing_panics_doc)] // triggered by `debug_assert`
     pub fn from_bytes(bytes: &[u8]) -> Option<Self> {
-        if bytes.len() % G::SCALAR_SIZE != 0 || bytes.len() < 3 * G::SCALAR_SIZE {
+        if !bytes.len().is_multiple_of(G::SCALAR_SIZE) || bytes.len() < 3 * G::SCALAR_SIZE {
             return None;
         }
         let common_challenge = G::deserialize_scalar(&bytes[..G::SCALAR_SIZE])?;
