@@ -6,6 +6,12 @@ feature-depth = 1
 [advisories]
 db-urls = ["https://github.com/rustsec/advisory-db"]
 yanked = "deny"
+ignore = [
+  # clear_on_drop is unmaintained, used via `bulletproofs`
+  "RUSTSEC-2026-0283",
+  # Scalar Multiplication Arithmetic Bug in AVX-512 Backend in `curve25519-dalek` v4, used via `bulletproofs`
+  "RUSTSEC-2026-0620",
+]
 
 [licenses]
 allow = [

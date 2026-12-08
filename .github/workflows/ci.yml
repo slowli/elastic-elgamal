@@ -8,9 +8,9 @@ on:
 
 env:
   # Minimum supported Rust version.
-  msrv: 1.85.0
+  msrv: 1.88.0
   # Nightly Rust toolchain for checking no-std support.
-  nightly: nightly-2025-11-02
+  nightly: nightly-2026-11-03
   # Explicitly set the regression threshold for `yab` benchmarks
   CACHEGRIND_REGRESSION_THRESHOLD: 5%
 
@@ -59,7 +59,7 @@ jobs:
         uses: baptiste0928/cargo-install@v3
         with:
           crate: cargo-deny
-          version: "^0.18.5"
+          version: "^0.22"
 
       - name: Cache cargo build
         uses: actions/cache@v4

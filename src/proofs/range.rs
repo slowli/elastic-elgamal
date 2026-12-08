@@ -256,7 +256,7 @@ impl RangeDecomposition {
 
             let remaining_capacity = upper_bound - first_ring_size;
             for multiplier in 2_u64..=first_ring_size {
-                if remaining_capacity % multiplier != 0 {
+                if !remaining_capacity.is_multiple_of(multiplier) {
                     continue;
                 }
                 let inner_upper_bound = remaining_capacity / multiplier + 1;

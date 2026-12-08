@@ -125,7 +125,7 @@ impl<G: Group> PublicKeySet<G> {
             // We've ignored the sign in the calculations above. The sign is negative iff
             // threshold `t` is even; indeed, all `t` multiplicands in `key_scale` are negative,
             // as well as the `1 / (idx - x)` multiplicand in each of `key_denominators`.
-            if params.threshold % 2 == 0 {
+            if params.threshold.is_multiple_of(2) {
                 key_scale = -key_scale;
             }
 
